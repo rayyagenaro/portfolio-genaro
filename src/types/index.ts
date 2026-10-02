@@ -17,7 +17,7 @@ export interface Experience {
   period: string;
   summary: string;
   responsibilities: string[];
-  impact: string;
+  impact?: string;
   technologies: string[];
 }
 

@@ -13,13 +13,13 @@ export function HeroSection() {
           <h1><span>Athaalla Rayya</span><br />Genaro Iswandoko</h1>
           <p className="role">{profile.positioningTagline}</p>
           <p className="hero-intro">{profile.shortIntro}</p>
-          <p className="availability-line">Currently available for early-career opportunities.</p>
+          <p className="availability-line">Currently working at PT PAL Indonesia.</p>
           <div className="hero-actions">
             <a className="button primary" href="#projects">View projects</a>
             <a className="button secondary" href={profile.resumeUrl} download>Download CV</a>
           </div>
           <div className="proof-strip" aria-label="Portfolio overview">
-            <div><strong>{experience.length}</strong><span>Internships</span></div>
+            <div><strong>{experience.length}</strong><span>Professional roles</span></div>
             <div><strong>{projects.length}</strong><span>Selected projects</span></div>
             <div><strong>{skillGroups.length}</strong><span>Skill domains</span></div>
           </div>

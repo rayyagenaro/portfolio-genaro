@@ -8,7 +8,7 @@ export function ContactSection() {
         <div className="contact-grid">
           <h2>Have a problem where technology and operations meet?</h2>
           <div>
-            <p>I am currently open to early-career roles, projects, and collaboration across web development, analytics, and systems analysis.</p>
+            <p>I currently work as an LMS Developer at PT PAL Indonesia. Get in touch to discuss software development, data analytics, or systems analysis.</p>
             <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
             <div className="contact-actions">
               <a href="https://linkedin.com/in/rayyagenaro" target="_blank" rel="noreferrer">LinkedIn</a>

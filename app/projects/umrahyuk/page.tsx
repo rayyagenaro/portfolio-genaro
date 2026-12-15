@@ -1,5 +1,5 @@
+/* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids Vinext's production router error. */
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Container } from '@/src/components/layout/Container';
 import { ScreenshotGallery, type ProjectScreenshot } from '@/src/components/project/ScreenshotGallery';
 import { Tag } from '@/src/components/ui/Tag';
@@ -23,7 +23,7 @@ export default function UmrahYukCaseStudy() {
     <main id="main" className="case-study">
       <Container>
         <header className="case-study-header">
-          <Link href="/#projects" className="case-text-link"><span aria-hidden="true">←</span> Back to projects</Link>
+          <a href="/#projects" className="case-text-link"><span aria-hidden="true">←</span> Back to projects</a>
           <p className="meta">{umrahProject.category}</p>
           <h1>{umrahProject.title}</h1>
           <p className="case-intro">{umrahProject.shortDescription}</p>
@@ -58,7 +58,7 @@ export default function UmrahYukCaseStudy() {
             </div>
           </div>
         </section>
-        <Link href="/#projects" className="case-text-link"><span aria-hidden="true">←</span> Back to projects</Link>
+        <a href="/#projects" className="case-text-link"><span aria-hidden="true">←</span> Back to projects</a>
       </Container>
     </main>
   );

@@ -1,7 +1,4 @@
-'use client';
-
-/* oxlint-disable next/no-img-element -- Vinext's next/image runtime currently breaks client hydration. */
-import { useRef, useState } from 'react';
+/* oxlint-disable next/no-img-element -- The screenshot gallery uses directly linked original image files. */
 
 export interface ProjectScreenshot {
   src: string;
@@ -10,52 +7,31 @@ export interface ProjectScreenshot {
 }
 
 export function ScreenshotGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
-  const [active, setActive] = useState<ProjectScreenshot | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-
-  function openScreenshot(screenshot: ProjectScreenshot, button: HTMLButtonElement) {
-    if (!dialog.current) return;
-
-    trigger.current = button;
-    setActive(screenshot);
-    dialog.current.showModal();
-  }
-
   return (
     <>
       <ul className="case-screenshots">
-        {screenshots.map((screenshot) => (
+        {screenshots.map((screenshot, index) => (
           <li key={screenshot.src}>
-            <button type="button" aria-haspopup="dialog" aria-label={`Enlarge screenshot: ${screenshot.label}`} onClick={(event) => openScreenshot(screenshot, event.currentTarget)}>
+            <button type="button" {...{ command: 'show-modal', commandfor: `screenshot-${index}` }} aria-haspopup="dialog" aria-label={`Enlarge screenshot: ${screenshot.label}`}>
               <img src={screenshot.src} alt="" loading="lazy" decoding="async" />
               <span>{screenshot.label}<span aria-hidden="true">↗</span></span>
             </button>
+            <a className="case-text-link case-screenshot-original" href={screenshot.src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${screenshot.label}`}>Open full-size image <span aria-hidden="true">↗</span></a>
           </li>
         ))}
       </ul>
-      <dialog
-        ref={dialog}
-        className="case-lightbox"
-        aria-labelledby="case-lightbox-title"
-        onClose={() => {
-          setActive(null);
-          trigger.current?.focus();
-        }}
-      >
-        <div className="case-lightbox-body">
-          <div className="case-lightbox-toolbar">
-            <h3 id="case-lightbox-title">{active?.label ?? 'Project screenshot'}</h3>
-            <button className="button secondary" type="button" onClick={() => dialog.current?.close()}>Close</button>
+      {screenshots.map((screenshot, index) => (
+        <dialog key={screenshot.src} id={`screenshot-${index}`} className="case-lightbox" aria-labelledby={`screenshot-title-${index}`}>
+          <div className="case-lightbox-body">
+            <div className="case-lightbox-toolbar">
+              <h3 id={`screenshot-title-${index}`}>{screenshot.label}</h3>
+              <form method="dialog"><button className="button secondary" type="submit">Close</button></form>
+            </div>
+            <img className="case-lightbox-image" src={screenshot.src} alt={screenshot.alt} loading="lazy" />
+            <a className="case-text-link" href={screenshot.src} target="_blank" rel="noreferrer">Open full-size image <span aria-hidden="true">↗</span></a>
           </div>
-          {active && (
-            <>
-              <img className="case-lightbox-image" src={active.src} alt={active.alt} />
-              <a className="case-text-link" href={active.src} target="_blank" rel="noreferrer">Open full-size image <span aria-hidden="true">↗</span></a>
-            </>
-          )}
-        </div>
-      </dialog>
+        </dialog>
+      ))}
     </>
   );
 }

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Container } from '../layout/Container';
 import { profile } from '@/src/data/profile';
 import { umrahCaseStudyPath, umrahProject, umrahUsability } from '@/src/data/projects';
@@ -18,7 +17,7 @@ export function HeroSection() {
         </div>
         <div className="hero-project-note">
           <p><strong>{umrahProject.title}</strong> <span>SUS {umrahUsability.score} · {umrahUsability.participants} participants</span></p>
-          <Link href={umrahCaseStudyPath} aria-label={`Read case study: ${umrahProject.title}`}>Read case study <span aria-hidden="true">→</span></Link>
+          <a href={umrahCaseStudyPath} aria-label={`Read case study: ${umrahProject.title}`}>Read case study <span aria-hidden="true">→</span></a>
         </div>
       </Container>
     </section>

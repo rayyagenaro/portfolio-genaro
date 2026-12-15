@@ -1,5 +1,4 @@
 /* oxlint-disable next/no-img-element -- Vinext's next/image runtime currently breaks client hydration. */
-import Link from 'next/link';
 import type { Project } from '@/src/types';
 import { Tag } from '../ui/Tag';
 
@@ -8,7 +7,7 @@ export function FeaturedProject({ project, lead = false }: { project: Project; l
   const links = (project.demo || project.github || project.caseStudy) && (
     <div className="project-links" aria-label={`${project.title} links`}>
       {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">View live website <span aria-hidden="true">↗</span></a>}
-      {project.caseStudy && <Link href={project.caseStudy} aria-label={`Read case study: ${project.title}`}>Read case study <span aria-hidden="true">→</span></Link>}
+      {project.caseStudy && <a href={project.caseStudy} aria-label={`Read case study: ${project.title}`}>Read case study <span aria-hidden="true">→</span></a>}
       {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>}
     </div>
   );

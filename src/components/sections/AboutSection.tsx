@@ -15,7 +15,7 @@ export function AboutSection() {
               <figcaption>After my undergraduate thesis defense at ITS.</figcaption>
             </figure>
             <div className="about-portrait-secondary">
-              <img src="/photos/profile3.webp" alt="Candid portrait of Genaro" loading="lazy" decoding="async" />
+              <img className="about-portrait-formal" src="/photos/profile4formal.webp" alt="Formal portrait of Rayya Genaro" loading="lazy" decoding="async" />
               <img src="/photos/profile2.webp" alt="Genaro at the beach at sunset" loading="lazy" decoding="async" />
             </div>
           </div>

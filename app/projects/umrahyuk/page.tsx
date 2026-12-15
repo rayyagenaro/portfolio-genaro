@@ -1,6 +1,7 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids Vinext's production router error. */
 import type { Metadata } from 'next';
 import { Container } from '@/src/components/layout/Container';
+import { CaseReflection } from '@/src/components/project/CaseReflection';
 import { ScreenshotGallery, type ProjectScreenshot } from '@/src/components/project/ScreenshotGallery';
 import { Tag } from '@/src/components/ui/Tag';
 import { umrahCaseStudyPath, umrahProject, umrahUsability } from '@/src/data/projects';
@@ -58,6 +59,7 @@ export default function UmrahYukCaseStudy() {
             </div>
           </div>
         </section>
+        {umrahProject.reflection && <CaseReflection reflection={umrahProject.reflection} />}
         <a href="/#projects" className="case-text-link"><span aria-hidden="true">←</span> Back to projects</a>
       </Container>
     </main>

@@ -9,6 +9,8 @@ export interface PreviewProject {
   category: string;
   slug: string;
   image: string;
+  caseStudy?: string;
+  model?: string;
 }
 
 export function ProjectPreview({ projects }: { projects: PreviewProject[] }) {
@@ -33,12 +35,16 @@ export function ProjectPreview({ projects }: { projects: PreviewProject[] }) {
 
   return (
     <div className="project-preview-gallery">
-      <a className="project-preview-link" href={`#${project.slug}`}>
+      {project.model ? (
+        <iframe className="project-preview-model" src={project.model} title="Interactive 3D preview of the UmrahYuk preference form" loading="lazy" />
+      ) : (
         <span className="project-preview-stage" onPointerMove={tiltPreview} onPointerLeave={resetPreview} onPointerCancel={resetPreview}>
           <span className="project-preview-plane">
             <img key={project.slug} src={project.image} alt="" decoding="async" loading="lazy" />
           </span>
         </span>
+      )}
+      <a className="project-preview-link" href={project.caseStudy ?? `#${project.slug}`} aria-label={`Read case study: ${project.title}`}>
         <span className="project-preview-caption" aria-live="polite" aria-atomic="true">
           <span className="meta">{project.category}</span>
           <strong>{project.title}</strong>

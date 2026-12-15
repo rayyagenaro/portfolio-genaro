@@ -36,6 +36,7 @@ export interface Project {
   github?: string;
   demo?: string;
   caseStudy?: string;
+  reflection?: { takeaway: string; nextStep: string };
   featured: boolean;
 }
 

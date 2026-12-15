@@ -14,6 +14,10 @@ export const umrahProject: Project = {
     image: '/photos/mockup_ta.png',
     demo: 'https://intip.in/WebsiteGenaro',
     caseStudy: umrahCaseStudyPath,
+    reflection: {
+      takeaway: 'The usability score captures how participants experienced the tool. The explanation beside each recommendation serves a different purpose: it lets travelers see which preference shaped the result before they compare packages.',
+      nextStep: 'Test a no-match scenario with tighter budgets and multiple hard constraints. Check whether travelers can tell which preferences to relax and whether they understand the difference between rule matches and nearby alternatives.',
+    },
 };
 
 export const projects: Project[] = [
@@ -27,6 +31,11 @@ export const projects: Project[] = [
     technologies: ['Microsoft Power BI', 'IT-BSC', 'ADDIE', 'Data Modeling'],
     results: 'Delivered separate dashboard views for headquarters and the East Java branch, with KPI trends, filters, and drill-downs.',
     image: '/photos/mockup_meoti.png',
+    caseStudy: '/projects/it-balanced-scorecard',
+    reflection: {
+      takeaway: 'A shared KPI definition comes before a shared dashboard. Keeping headquarters and branch views separate lets each audience start with the right scope, while drill-downs make it possible to trace a trend to a more specific view.',
+      nextStep: 'Replace the simulated inputs with approved operational data. Confirm each KPI owner, target, and update cadence before asking a headquarters user and a branch user to trace the same exception.',
+    },
   },
   {
     id: 'vehicle-routing', slug: 'vehicle-routing-optimization', title: 'Vehicle Routing Optimization System', category: 'Optimization & Algorithms', featured: true,
@@ -38,6 +47,11 @@ export const projects: Project[] = [
     results: 'Comparative efficiency analysis with route visualization across multiple scenarios.',
     image: '/photos/mockup_sc.png',
     github: 'https://github.com/rayyagenaro/Project-VRP-GA-ACO-2-Opt',
+    caseStudy: '/projects/vehicle-routing-optimization',
+    reflection: {
+      takeaway: 'Route length is only one part of comparing heuristics. A route visualization helps make trade-offs inspectable by showing where the stops move when the scenario or method changes.',
+      nextStep: 'Run the stochastic methods repeatedly under the same time budget and report the spread in route length, runtime, and feasible solutions for each scenario.',
+    },
   },
   {
     id: 'admission-bi', slug: 'university-admission-bi', title: 'University Admission BI Dashboard', category: 'Business Intelligence', featured: true,
@@ -48,6 +62,11 @@ export const projects: Project[] = [
     technologies: ['Microsoft Power BI', 'Pentaho Data Integration', 'ETL', 'Data Visualization'],
     results: 'Unified admission reporting across regional distribution, participant profiles, demographics, and core KPIs.',
     image: '/photos/mockup_dlh.png',
+    caseStudy: '/projects/university-admission-bi',
+    reflection: {
+      takeaway: 'The dashboard depends on how applicants, regions, and categories are defined upstream. A consistent ETL flow gives the regional and demographic views a common starting point.',
+      nextStep: 'Add reconciliation checks between source totals and reported totals, plus checks for duplicate applicants and missing demographic values. Document how records with unknown regions appear in the report.',
+    },
   },
   {
     id: 'airport-forecast', slug: 'airport-passenger-forecast', title: 'Airport Passenger Forecasting System', category: 'Data Science', featured: true,
@@ -59,5 +78,10 @@ export const projects: Project[] = [
     results: 'Compared model accuracy using MSE, MAE, MAPE, and R², and produced a forecast for domestic passenger demand.',
     image: '/photos/mockup_pap.png',
     github: 'https://github.com/rayyagenaro/Project-Airport-Passenger-Forecasting',
+    caseStudy: '/projects/airport-passenger-forecast',
+    reflection: {
+      takeaway: 'The model comparison raises a practical question about where errors occur. A single aggregate score can make misses in seasonal peaks harder to see, even when those peaks matter for planning.',
+      nextStep: 'Compare the models with a seasonal naive baseline using rolling forecast windows. Break down errors by horizon and peak season so the cost of extra model complexity can be judged in context.',
+    },
   },
 ];

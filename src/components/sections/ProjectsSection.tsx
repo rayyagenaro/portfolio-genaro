@@ -5,14 +5,14 @@ import { ProjectPreview, type PreviewProject } from '../project/ProjectPreview';
 import { projects } from '@/src/data/projects';
 
 const previewProjects = [
-  { id: 'umrah-ontology', label: 'UmrahYuk' },
+  { id: 'umrah-ontology', label: 'UmrahYuk', model: '/portfolio-laptop.html' },
   { id: 'it-bsc', label: 'IT Dashboard' },
   { id: 'airport-forecast', label: 'Forecasting' },
-].flatMap(({ id, label }): PreviewProject[] => {
+].flatMap(({ id, label, model }): PreviewProject[] => {
   const project = projects.find((item) => item.id === id);
   if (!project?.image) return [];
 
-  return [{ label, title: project.title, category: project.category, slug: project.slug, image: project.image }];
+  return [{ label, title: project.title, category: project.category, slug: project.slug, image: project.image, caseStudy: project.caseStudy, model }];
 });
 
 const [thesis, ...otherProjects] = projects;
@@ -30,11 +30,6 @@ export function ProjectsSection() {
         <div className="featured-list">
           {otherProjects.map((project) => <FeaturedProject key={project.id} project={project} />)}
         </div>
-        <details className="model-disclosure">
-          <summary>Explore an interactive 3D laptop</summary>
-          <iframe src="/portfolio-laptop.html" title="Interactive low-poly laptop" loading="lazy" />
-          <a href="https://tevy.dev/models/laptop" target="_blank" rel="noreferrer">Laptop model by Tevy · CC0 ↗</a>
-        </details>
         <aside className="many-projects" aria-label="More projects on GitHub">
           <div>
             <h3>Project archive</h3>

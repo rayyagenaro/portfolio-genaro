@@ -4,12 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>Interactive 3D laptop</title>
+    <title>UmrahYuk interactive preview</title>
     <style>
       html, body { height: 100%; margin: 0; }
       body { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: radial-gradient(ellipse at 50% 64%, #34302d, #191b1d 72%); color: #f1ebdd; font: .875rem system-ui, sans-serif; }
       model-viewer { width: 100%; height: 100%; --poster-color: transparent; --progress-bar-color: #ff754d; }
-      p { margin: 0; padding: .4rem .75rem .8rem; text-align: center; }
+      [slot="poster"] { width: min(92%, 38rem); height: 86%; margin: 0 auto; display: grid; place-items: center; }
+      [slot="poster"] img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      p { margin: 0; padding: .25rem .6rem .55rem; text-align: center; font-size: .75rem; }
       a { color: #ffad96; }
       a:focus-visible, model-viewer:focus-visible { outline: 2px solid #ff754d; outline-offset: -2px; }
     </style>
@@ -21,11 +23,13 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
   </head>
   <body>
-    <model-viewer src="/portfolio-laptop.glb" alt="A low-poly laptop with an open screen" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" camera-orbit="32deg 68deg 105%" shadow-intensity=".85"></model-viewer>
-    <p><span id="viewer-status" role="status">Drag to rotate or use the arrow keys.</span> <a href="/portfolio-laptop.glb" download>Download GLB</a></p>
+    <model-viewer src="/portfolio-laptop.glb?v=screen" alt="3D laptop displaying the UmrahYuk preference form" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" camera-orbit="14deg 75deg 79%" min-camera-orbit="auto auto 62%" shadow-intensity=".85">
+      <div slot="poster"><img src="/photos/umrahyuk-preferences.jpg" alt="UmrahYuk preference form"></div>
+    </model-viewer>
+    <p><span id="viewer-status" role="status">Drag or use arrows to rotate.</span> <span aria-hidden="true">·</span> <a href="https://tevy.dev/models/laptop" target="_blank" rel="noreferrer">Tevy model · CC0</a></p>
     <script>
       const showFallback = () => {
-        document.getElementById('viewer-status').textContent = 'The 3D preview is unavailable in this browser.';
+        document.getElementById('viewer-status').textContent = 'Showing the original UmrahYuk screenshot.';
       };
       document.querySelector('model-viewer').addEventListener('error', showFallback);
       document.querySelector('script[type="module"]').addEventListener('error', showFallback);

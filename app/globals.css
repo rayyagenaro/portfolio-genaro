@@ -81,7 +81,15 @@ section { padding: clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-top: 5.5rem; posit
 .hero-copy .role { grid-area: role; }
 .hero-copy .hero-intro { grid-area: intro; }
 .hero-copy .hero-actions { grid-area: actions; }
-.hero-portrait { grid-area: portrait; align-self: center; border-bottom: 2px solid var(--primary); background: var(--surface); }
+.photo-frame {
+  padding: clamp(5px, 1vw, 12px);
+  border: 1px solid transparent;
+  border-radius: clamp(.8rem, 2vw, 1.4rem);
+  background: linear-gradient(145deg, #2a2825, #1b1c1e 74%) padding-box,
+    linear-gradient(145deg, #a58c76, #51443b 41%, #3c3934 66%, #b95e43) border-box;
+  box-shadow: 0 .55rem 1.4rem rgb(0 0 0 / 24%);
+}
+.hero-portrait { grid-area: portrait; align-self: center; }
 .hero-portrait img { display: block; width: 100%; height: auto; }
 .hero-project-note { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .95rem; margin-top: var(--space-4); padding-top: .65rem; border-top: 1px solid var(--border); max-width: 49rem; }
 .hero-project-note p { display: flex; flex-wrap: wrap; gap: .15rem .65rem; align-items: baseline; margin: 0; font-size: .9rem; }
@@ -132,15 +140,15 @@ section { padding: clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-top: 5.5rem; posit
 .about-lead { color: var(--foreground); font-size: clamp(1.7rem, 3.1vw, 2.8rem) !important; line-height: 1.22; letter-spacing: -.035em; }
 .about-copy > p { max-width: 62ch; font-size: 1.05rem; }
 .about-carousel { width: min(100%, clamp(13rem, 25vw, 17.25rem)); min-width: 0; justify-self: center; padding: 0; }
-.about-carousel-track { display: flex; aspect-ratio: 9 / 16; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border: 1px solid var(--border); background: #111314; }
+.about-carousel-track { display: flex; aspect-ratio: 9 / 16; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; background: #111314; }
 .about-carousel-slide { display: grid; min-width: 0; min-height: 0; flex: 0 0 100%; place-items: center; margin: 0; scroll-snap-align: start; }
 .about-carousel-slide img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .about-carousel-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 3.6rem; padding-top: .55rem; }
 .about-carousel-footer p { margin: 0; font-size: .82rem; line-height: 1.35; }
 .about-carousel-footer p span { display: block; margin-bottom: .2rem; color: var(--primary-hover); font-family: var(--font-geist-mono), monospace; white-space: nowrap; }
 .about-carousel-buttons { display: flex; gap: .4rem; }
-.about-carousel-buttons button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--border); border-radius: .5rem; cursor: pointer; color: var(--foreground); background: var(--surface); font-size: 1.2rem; }
-.about-carousel-buttons button:hover { border-color: var(--primary); color: var(--primary-hover); }
+.about-carousel-buttons button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--border); border-radius: 50%; cursor: pointer; color: var(--foreground); background: var(--surface); font-size: 1.2rem; }
+.about-carousel-buttons button:hover { border-color: var(--primary); color: var(--primary-hover); background: var(--surface-alt); }
 .semantic-photo { opacity: 0; }
 .facts { margin-top: 2.5rem; border-top: 1px solid var(--border); }
 .facts div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }

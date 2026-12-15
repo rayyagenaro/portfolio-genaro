@@ -24,28 +24,30 @@ export function AboutPhotoCarousel() {
 
   return (
     <section className="about-carousel" aria-roledescription="carousel" aria-label="Personal photos">
-      <div
-        id="about-photo-track"
-        className="about-carousel-track"
-        ref={track}
-        tabIndex={0}
-        aria-label="Photos. Use the left and right arrow keys to browse."
-        onScroll={(event) => {
-          const viewport = event.currentTarget;
-          const nearest = Math.round(viewport.scrollLeft / viewport.clientWidth);
-          setActive(Math.max(0, Math.min(nearest, photos.length - 1)));
-        }}
-        onKeyDown={(event) => {
-          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-          event.preventDefault();
-          step(event.key === 'ArrowLeft' ? -1 : 1);
-        }}
-      >
-        {photos.map((photo, index) => (
-          <figure key={photo.src} className="about-carousel-slide" aria-roledescription="slide" aria-label={`${index + 1} of ${photos.length}`} aria-hidden={index !== active}>
-            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" draggable={false} />
-          </figure>
-        ))}
+      <div className="photo-frame">
+        <div
+          id="about-photo-track"
+          className="about-carousel-track"
+          ref={track}
+          tabIndex={0}
+          aria-label="Photos. Use the left and right arrow keys to browse."
+          onScroll={(event) => {
+            const viewport = event.currentTarget;
+            const nearest = Math.round(viewport.scrollLeft / viewport.clientWidth);
+            setActive(Math.max(0, Math.min(nearest, photos.length - 1)));
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            step(event.key === 'ArrowLeft' ? -1 : 1);
+          }}
+        >
+          {photos.map((photo, index) => (
+            <figure key={photo.src} className="about-carousel-slide" aria-roledescription="slide" aria-label={`${index + 1} of ${photos.length}`} aria-hidden={index !== active}>
+              <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" draggable={false} />
+            </figure>
+          ))}
+        </div>
       </div>
       <div className="about-carousel-footer">
         <p aria-live="polite"><span>{active + 1} / {photos.length}</span> {photos[active].caption}</p>

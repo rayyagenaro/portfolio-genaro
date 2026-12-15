@@ -5,9 +5,9 @@
 import { useRef, useState } from 'react';
 
 const photos = [
-  { src: '/photos/profile1.webp', alt: 'Genaro after his undergraduate thesis defense at ITS', caption: 'After my thesis defense at ITS.' },
-  { src: '/photos/profile3.webp', alt: 'Genaro smiling at a café in a burgundy jacket', caption: 'A candid portrait at a café.' },
-  { src: '/photos/profile2.webp', alt: 'Genaro at the beach at sunset', caption: 'Sunset at the beach.' },
+  { src: '/photos/profile1.webp', alt: 'Genaro after his undergraduate thesis defense at ITS' },
+  { src: '/photos/profile3.webp', alt: 'Genaro smiling at a café in a burgundy jacket' },
+  { src: '/photos/profile2.webp', alt: 'Genaro at the beach at sunset' },
 ];
 
 export function AboutPhotoCarousel() {
@@ -50,7 +50,7 @@ export function AboutPhotoCarousel() {
         </div>
       </div>
       <div className="about-carousel-footer">
-        <p aria-live="polite"><span>{active + 1} / {photos.length}</span> {photos[active].caption}</p>
+        <p className="about-carousel-count" aria-live="polite">{active + 1} / {photos.length}</p>
         <div className="about-carousel-buttons">
           <button type="button" aria-controls="about-photo-track" aria-label="Previous photo" onClick={() => step(-1)}>←</button>
           <button type="button" aria-controls="about-photo-track" aria-label="Next photo" onClick={() => step(1)}>→</button>

@@ -8,15 +8,17 @@ export function HeroSection() {
     <section id="home" className="hero">
       <Container>
         <div className="hero-copy">
-          <h1><span>Athaalla Rayya</span> Genaro Iswandoko</h1>
-          <div className="hero-portrait photo-frame">
-            <img src="/photos/profile4formal.webp" alt="Formal portrait of Rayya Genaro" width="800" height="800" fetchPriority="high" />
+          <div className="hero-body">
+            <h1><span>Athaalla Rayya</span> Genaro Iswandoko</h1>
+            <p className="role">{profile.positioningTagline}</p>
+            <p className="hero-intro">{profile.shortIntro}</p>
+            <div className="hero-actions">
+              <a className="button primary" href="#projects">View projects</a>
+              <a className="button secondary" href={profile.resumeUrl} download>Download CV</a>
+            </div>
           </div>
-          <p className="role">{profile.positioningTagline}</p>
-          <p className="hero-intro">{profile.shortIntro}</p>
-          <div className="hero-actions">
-            <a className="button primary" href="#projects">View projects</a>
-            <a className="button secondary" href={profile.resumeUrl} download>Download CV</a>
+          <div className="hero-portrait">
+            <img src="/photos/profile-formal-cutout.webp" alt="Formal portrait of Rayya Genaro" width="1000" height="1000" fetchPriority="high" />
           </div>
         </div>
         <div className="hero-project-note">

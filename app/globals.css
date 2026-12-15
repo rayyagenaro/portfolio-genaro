@@ -76,11 +76,8 @@ section { padding: clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-top: 5.5rem; posit
 .menu-icon.is-open::after { transform: rotate(-45deg); }
 
 .hero { padding: clamp(6.5rem, 8.5vw, 8rem) 0 clamp(2rem, 4vw, 3.5rem); }
-.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) clamp(9.5rem, 23.5vw, 19rem); grid-template-areas: 'name portrait' 'role portrait' 'intro portrait' 'actions portrait'; align-items: start; column-gap: clamp(1.4rem, 6vw, 6.5rem); max-width: 65rem; }
-.hero-copy h1 { grid-area: name; }
-.hero-copy .role { grid-area: role; }
-.hero-copy .hero-intro { grid-area: intro; }
-.hero-copy .hero-actions { grid-area: actions; }
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) clamp(14rem, 35vw, 27rem); grid-template-areas: 'body portrait'; align-items: center; gap: clamp(1.25rem, 4.5vw, 4.5rem); max-width: 69rem; }
+.hero-body { grid-area: body; }
 .photo-frame {
   padding: clamp(5px, 1vw, 12px);
   border: 1px solid transparent;
@@ -89,8 +86,19 @@ section { padding: clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-top: 5.5rem; posit
     linear-gradient(145deg, #a58c76, #51443b 41%, #3c3934 66%, #b95e43) border-box;
   box-shadow: 0 .55rem 1.4rem rgb(0 0 0 / 24%);
 }
-.hero-portrait { grid-area: portrait; align-self: center; padding: clamp(.95rem, 2.25vw, 1.85rem); border-radius: 34%; }
-.hero-portrait img { display: block; width: 100%; height: auto; }
+.hero-portrait { grid-area: portrait; position: relative; isolation: isolate; min-width: 0; mask-image: linear-gradient(#000 0 83%, rgb(0 0 0 / 75%) 90%, rgb(0 0 0 / 22%) 97%, transparent 100%); }
+.hero-portrait::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 8% 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgb(255 152 122 / 32%);
+  background: radial-gradient(circle at 35% 26%, #c97b60, #a25340 57%, #51312c 100%);
+  box-shadow: 0 0 clamp(2rem, 5vw, 4rem) rgb(255 117 77 / 10%);
+}
+.hero-portrait img { display: block; width: 100%; height: auto; object-fit: contain; }
 .hero-project-note { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .95rem; margin-top: var(--space-4); padding-top: .65rem; border-top: 1px solid var(--border); max-width: 49rem; }
 .hero-project-note p { display: flex; flex-wrap: wrap; gap: .15rem .65rem; align-items: baseline; margin: 0; font-size: .9rem; }
 .hero-project-note p strong { color: var(--foreground); }
@@ -144,8 +152,7 @@ section { padding: clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-top: 5.5rem; posit
 .about-carousel-slide { display: grid; min-width: 0; min-height: 0; flex: 0 0 100%; place-items: center; margin: 0; scroll-snap-align: start; }
 .about-carousel-slide img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .about-carousel-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 3.6rem; padding-top: .55rem; }
-.about-carousel-footer p { margin: 0; font-size: .82rem; line-height: 1.35; }
-.about-carousel-footer p span { display: block; margin-bottom: .2rem; color: var(--primary-hover); font-family: var(--font-geist-mono), monospace; white-space: nowrap; }
+.about-carousel-count { margin: 0; color: var(--primary-hover); font: .82rem var(--font-geist-mono), monospace; white-space: nowrap; }
 .about-carousel-buttons { display: flex; gap: .4rem; }
 .about-carousel-buttons button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--border); border-radius: 50%; cursor: pointer; color: var(--foreground); background: var(--surface); font-size: 1.2rem; }
 .about-carousel-buttons button:hover { border-color: var(--primary); color: var(--primary-hover); background: var(--surface-alt); }
@@ -297,7 +304,7 @@ html:has(.case-lightbox[open], .case-modal[open]) { overflow: hidden; }
 .case-modal .case-section { scroll-margin-top: 4rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-portrait { animation: portrait-in .8s cubic-bezier(.16,1,.3,1) both; }
+  .hero-portrait { animation: portrait-in .65s cubic-bezier(.22,.68,.28,1) both; }
   .compact-project-visual img { transition: transform .55s cubic-bezier(.16,1,.3,1); }
 
   @media (hover: hover) and (pointer: fine) {
@@ -314,8 +321,8 @@ html:has(.case-lightbox[open], .case-modal[open]) { overflow: hidden; }
 }
 
 @keyframes portrait-in {
-  from { opacity: .35; transform: perspective(36rem) translate3d(0, .85rem, -2rem) rotateY(-13deg); }
-  to { opacity: 1; transform: perspective(36rem) translate3d(0, 0, 0) rotateY(0deg); }
+  from { opacity: .55; transform: translateY(.4rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes section-in {
@@ -336,12 +343,12 @@ html:has(.case-lightbox[open], .case-modal[open]) { overflow: hidden; }
   section { padding-block: clamp(3.4rem, 11vw, 5rem); }.container { width: min(100% - clamp(2rem, 9vw, 2.5rem), 73.75rem); }
   .nav-inner { grid-template-columns: 1fr auto; }.desktop-nav, .nav-contact { display: none; }.menu-button { display: inline-flex; justify-self: end; min-width: 44px; min-height: 44px; color: var(--foreground); }.mobile-nav { display: grid; padding: .5rem 1.25rem 1.25rem; background: var(--background); border-top: 1px solid var(--border); }.mobile-nav a { min-height: 48px; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
   .hero { padding: 6rem 0 1.85rem; }
-  .hero-copy { grid-template-columns: minmax(0, 1fr) clamp(5.3rem, 26vw, 9rem); grid-template-areas: 'name portrait' 'role portrait' 'intro intro' 'actions actions'; column-gap: .65rem; }
-  .hero-portrait { align-self: start; margin-top: .08rem; padding: clamp(9px, 2.55vw, 15px); }
+  .hero-copy { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'portrait' 'body'; row-gap: 1.2rem; }
+  .hero-portrait { width: clamp(10rem, 48vw, 15rem); justify-self: center; }
   .about-carousel { width: min(100%, clamp(12rem, 55vw, 16rem)); }
   .projects-opening, .featured-list { grid-template-columns: 1fr; }
   .hero-project-note { gap: .1rem .65rem; }
-  .hero h1 { margin: 0 0 .55rem; font-size: clamp(1.5rem, 6.9vw, 4.4rem); text-wrap: balance; }
+  .hero h1 { margin: 0 0 .55rem; font-size: clamp(2rem, 8.5vw, 4.4rem); }
   .hero .role { font-family: var(--font-geist-sans), sans-serif; font-weight: 550; }
   .hero-actions { margin-top: .9rem; gap: .55rem; }
   .hero-actions .button { min-height: 44px; padding-inline: .8rem; font-size: .9rem; justify-content: center; }

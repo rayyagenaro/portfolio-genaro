@@ -1,26 +1,31 @@
 import type { Project } from '@/src/types';
 
-export const projects: Project[] = [
-  {
-    id: 'umrah-ontology', slug: 'umrah-ontology', title: 'Ontology-Based Umrah Package Recommendation System', category: 'Undergraduate Thesis', featured: true,
-    shortDescription: 'A structured web recommendation system for personalized Umrah package matching.',
+export const umrahUsability = { score: 84.38, participants: 30 };
+export const umrahCaseStudyPath = '/projects/umrahyuk';
+
+export const umrahProject: Project = {
+    id: 'umrah-ontology', slug: 'umrah-ontology', title: 'UmrahYuk', category: 'Undergraduate Thesis', featured: true,
+    shortDescription: 'An ontology-based tool for finding Umrah packages by budget, flight preferences, and hotel distance.',
     problem: 'Travelers need a clearer way to match package options with their individual needs.',
-    solution: 'A web platform combines ontology modeling and SWRL rules to produce structured recommendations.',
-    contribution: 'Designed and developed the recommendation workflow, web application, data layer, and validation process.',
-    technologies: ['Next.js', 'MySQL', 'SWRL', 'Ontology'],
-    results: 'CVI 1.00 from expert validation and SUS 84.38, classified as Excellent.',
+    solution: 'An ontology models relationships between travelers, hotels, and flights. SWRL rules filter packages against the traveler’s preferences.',
+    contribution: 'Modeled the domain in Protégé, wrote the SWRL rules, and built the Next.js and MySQL application.',
+    technologies: ['Next.js', 'MySQL', 'Protégé', 'SWRL'],
+    results: `Scored 1.00 on the Content Validity Index in expert review and ${umrahUsability.score} on the System Usability Scale with ${umrahUsability.participants} users (Excellent).`,
     image: '/photos/mockup_ta.png',
     demo: 'https://intip.in/WebsiteGenaro',
-    github: 'https://github.com/rayyagenaro/TA-Hajj-Umrah',
-  },
+    caseStudy: umrahCaseStudyPath,
+};
+
+export const projects: Project[] = [
+  umrahProject,
   {
     id: 'it-bsc', slug: 'it-balanced-scorecard', title: 'IT Balanced Scorecard Performance Dashboard', category: 'Business Intelligence', featured: true,
-    shortDescription: 'Multi-level IT performance monitoring for PT Sandya Networks Indonesia.',
+    shortDescription: 'An academic team project for monitoring IT performance at PT Sandya Networks Indonesia with simulated data.',
     problem: 'IT performance needed a consistent view across headquarters and regional branches.',
     solution: 'An interactive Power BI dashboard maps KPIs across four IT-BSC perspectives with drill-down analysis.',
-    contribution: 'Formulated KPIs, generated simulation data, and built the full multi-level dashboard using ADDIE.',
+    contribution: 'Defined KPIs across four IT-BSC perspectives, generated simulated data, and developed Power BI visuals and drill-downs.',
     technologies: ['Microsoft Power BI', 'IT-BSC', 'ADDIE', 'Data Modeling'],
-    results: 'Dynamic monitoring across Company Contribution, User Orientation, Operational Excellence, and Future Orientation.',
+    results: 'Delivered separate dashboard views for headquarters and the East Java branch, with KPI trends, filters, and drill-downs.',
     image: '/photos/mockup_meoti.png',
   },
   {
@@ -51,7 +56,7 @@ export const projects: Project[] = [
     solution: 'A comparative forecasting workflow evaluates SARIMA, LSTM, and hybrid SARIMA-LSTM models.',
     contribution: 'Prepared the time-series data, explored seasonal patterns, trained the models, and compared their forecasts.',
     technologies: ['Python', 'SARIMA', 'LSTM', 'Hybrid SARIMA-LSTM', 'EDA'],
-    results: 'Produced a model comparison and forward passenger-demand forecast for planning analysis.',
+    results: 'Compared model accuracy using MSE, MAE, MAPE, and R², and produced a forecast for domestic passenger demand.',
     image: '/photos/mockup_pap.png',
     github: 'https://github.com/rayyagenaro/Project-Airport-Passenger-Forecasting',
   },

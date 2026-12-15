@@ -3,15 +3,19 @@ import type { Experience } from '@/src/types';
 export const experience: Experience[] = [
   {
     id: 'pt-pal-indonesia', company: 'PT PAL Indonesia', position: 'Learning Management Systems (LMS) Developer Intern', period: 'Sep 2026 - Present',
-    summary: 'Working as a Learning Management Systems (LMS) Developer Intern at PT PAL Indonesia.',
-    responsibilities: [],
-    technologies: [],
+    summary: 'Develop and maintain an internal Learning & Development platform. Joined PT PAL Indonesia through MagangHub Kemnaker Batch 2.',
+    responsibilities: [
+      'Built a searchable course catalog, content versioning, question banks, assessments, and supervisor review for the e-learning module.',
+      'Built training workflows from registration and scheduling through attendance, testing, feedback, and certificate issuance.',
+      'Load-tested attendance submissions with k6 at 50, 75, and 100 simulated users, profiled dashboard requests, and handled Docker releases and post-deployment checks.',
+    ],
+    technologies: ['Laravel', 'PostgreSQL', 'k6', 'Docker'],
   },
   {
-    id: 'ika-maju-sejahtera', company: 'PT IKA Maju Sejahtera (PLN)', position: 'PLTS Data Survey Engineer', period: 'Jun - Sep 2026',
+    id: 'ika-maju-sejahtera', company: 'PT IKA Maju Sejahtera (PLN)', position: 'PLTS Data Survey Engineer Intern', period: 'Jun - Sep 2026',
     summary: 'Processed and validated geospatial survey data for rural electrification planning across Indonesia\'s 3T regions.',
     responsibilities: ['Automated coordinate validation, point-in-polygon analysis, and administrative matching.', 'Combined boundary, population, elevation, and soil data for spatial analysis.', 'Built interactive Web GIS tools for exploration and reporting.'],
-    impact: 'Geospatial datasets processed across 485 remote locations.',
+    impact: 'Processed geospatial data for 485 remote locations in Indonesia’s 3T regions.',
     technologies: ['Python', 'GeoPandas', 'GeoJSON', 'Folium', 'Web GIS'],
   },
   {

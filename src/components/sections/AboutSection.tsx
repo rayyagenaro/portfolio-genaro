@@ -3,32 +3,29 @@ import { Container } from '../layout/Container';
 import { SectionHeading } from '../ui/SectionHeading';
 import { profile } from '@/src/data/profile';
 
-const portraits = [
-  { src: '/photos/profile1.webp', alt: 'Genaro after completing his final project presentation', className: 'portrait-main' },
-  { src: '/photos/profile3.webp', alt: 'Genaro in a relaxed portrait', className: 'portrait-candid' },
-  { src: '/photos/profile2.webp', alt: 'Genaro at the beach during sunset', className: 'portrait-outside' },
-];
-
 export function AboutSection() {
   return (
     <section id="about">
       <Container>
-        <SectionHeading title="Built between code, data, and operations." />
+        <SectionHeading title="About me" />
         <div className="about-grid">
-          <div className="portrait-collage" aria-label="Portraits of Genaro in academic and everyday settings">
-            {portraits.map((portrait) => (
-              <figure className={portrait.className} key={portrait.src} style={{ backgroundImage: `url("${portrait.src}")` }}>
-                <img className="semantic-photo" src={portrait.src} alt={portrait.alt} loading="lazy" decoding="async" />
-              </figure>
-            ))}
+          <div className="about-portraits">
+            <figure className="about-portrait-primary">
+              <img src="/photos/profile1.webp" alt="Genaro after his undergraduate thesis defense at ITS" loading="lazy" decoding="async" />
+              <figcaption>After my undergraduate thesis defense at ITS.</figcaption>
+            </figure>
+            <div className="about-portrait-secondary">
+              <img src="/photos/profile3.webp" alt="Candid portrait of Genaro" loading="lazy" decoding="async" />
+              <img src="/photos/profile2.webp" alt="Genaro at the beach at sunset" loading="lazy" decoding="async" />
+            </div>
           </div>
           <div className="about-copy">
-            <p className="about-lead">I turn complex operational questions into systems people can use and decisions they can trust.</p>
+            <p className="about-lead">I build web applications and data tools for teams that manage training, operations, and reporting.</p>
             <p>{profile.about}</p>
             <div className="facts">
               <div><span>Based in</span><b>{profile.location}</b></div>
               <div><span>Education</span><b>Information Systems, ITS</b></div>
-              <div><span>Languages</span><b>Bahasa Indonesia · English</b></div>
+              <div><span>Languages</span><b>Bahasa Indonesia (native) · English (fluent, ITS TEFL 520)</b></div>
             </div>
           </div>
         </div>

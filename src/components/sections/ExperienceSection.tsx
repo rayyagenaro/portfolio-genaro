@@ -7,7 +7,7 @@ export function ExperienceSection() {
   return (
     <section id="experience">
       <Container>
-        <SectionHeading title="Experience with real operating constraints." intro="LMS development at PT PAL Indonesia, alongside experience in energy, banking, and enterprise workflow systems." />
+        <SectionHeading title="Professional experience" />
         <div className="experience-list">
           {experience.map((item) => (
             <article className="experience-row" key={item.id}>

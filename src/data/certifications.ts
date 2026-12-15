@@ -1,9 +1,9 @@
 import type { Certification } from '@/src/types';
 export const certifications: Certification[] = [
-  { id: 'sap', name: 'SAP S/4HANA with GBI 4.2', issuer: 'SAP', summary: 'Core enterprise modules: Sales & Distribution, Materials Management, and Production Planning.' },
-  { id: 'devnet', name: 'DevNet Associate', issuer: 'Cisco', summary: '25+ hands-on labs covering Python, Linux, APIs, networking, and infrastructure automation.' },
-  { id: 'ccna', name: 'CCNA: Introduction to Network Course', issuer: 'Cisco', summary: '50+ network simulations covering IP addressing, subnetting, routing, and security.' },
-  { id: 'sql', name: 'SQL For Data Analytics', issuer: 'MySkill', summary: '36 lessons and exercises in querying, filtering, aggregation, joins, and analytics.' },
-  { id: 'python', name: 'Python For Data Analytics', issuer: 'MySkill', summary: '43 lessons and exercises in cleaning, transformation, analysis, and visualization.' },
-  { id: 'power-bi', name: 'Power BI', issuer: 'MySkill', summary: '42 lessons and exercises in data modeling, dashboards, visualization, and reporting.' },
+  { id: 'sap', name: 'Introduction to SAP S/4HANA with GBI 4.2', issuer: 'SAP', issued: 'Jul 2024', summary: 'Core enterprise modules: Sales & Distribution, Materials Management, and Production Planning.' },
+  { id: 'devnet', name: 'DevNet Associate', issuer: 'Cisco', issued: 'Sep 2025', summary: '25+ hands-on labs covering Python, Linux, APIs, networking, and infrastructure automation.', credentialUrl: 'https://www.credly.com/badges/0f4807b2-022d-4433-a126-e487b42f709c/linked_in_profile' },
+  { id: 'ccna', name: 'CCNA: Introduction to Networks', issuer: 'Cisco', issued: 'Jul 2024', summary: '50+ network simulations covering IP addressing, subnetting, routing, and security.', credentialUrl: 'https://www.credly.com/badges/f0bb5c2e-5427-4f50-bc38-802c7497aea9/linked_in_profile' },
+  { id: 'sql', name: 'SQL for Data Analysis', issuer: 'MySkill', issued: 'Aug 2026', summary: '36 lessons and exercises in querying, filtering, aggregation, joins, and analytics.', credentialUrl: 'https://storage.googleapis.com/myskill-v2-certificates/topic-DDujKITvy3VJuXrhC2ou/F3HUPCEHFkNYATJHTGJ57C8wfnw2-kj6XNZCQzomnu3pda6Mo.pdf' },
+  { id: 'python', name: 'Python for Data Analysis', issuer: 'MySkill', issued: 'Aug 2026', summary: '43 lessons and exercises in cleaning, transformation, analysis, and visualization.', credentialUrl: 'https://storage.googleapis.com/myskill-v2-certificates/topic-etF5yFhQhevOPtLhXw3I/F3HUPCEHFkNYATJHTGJ57C8wfnw2-U8myUETouICKlLRKmpEJ.pdf' },
+  { id: 'power-bi', name: 'Microsoft Power BI', issuer: 'MySkill', issued: 'Sep 2026', summary: '42 lessons and exercises in data modeling, dashboards, visualization, and reporting.', credentialUrl: 'https://storage.googleapis.com/myskill-v2-certificates/topic-q3g7SWQnfcwgVEiGXYUq/F3HUPCEHFkNYATJHTGJ57C8wfnw2-pCqnddF9SyXu8GxsUHFd.pdf' },
 ];

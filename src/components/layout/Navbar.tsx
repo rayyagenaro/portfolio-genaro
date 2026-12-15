@@ -13,13 +13,40 @@ export function Navbar() {
   const [active, setActive] = useState('home');
 
   useEffect(() => {
-    const nodes = links.map((link) => document.querySelector(link.href)).filter(Boolean) as Element[];
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible?.target.id) setActive(visible.target.id);
-    }, { rootMargin: '-20% 0px -65%', threshold: [0.05, 0.25, 0.5] });
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    const sections = links.flatMap(({ href }) => {
+      const section = document.getElementById(href.slice(1));
+      return section ? [section] : [];
+    });
+    const sectionsFromBottom = sections.reverse();
+    const [lastSection] = sectionsFromBottom;
+    let frame = 0;
+
+    function updateActiveSection() {
+      frame = 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (lastSection && maxScroll > 0 && window.scrollY >= maxScroll - 1) {
+        setActive(lastSection.id);
+        return;
+      }
+      const activationLine = window.innerHeight * 0.25;
+      const section = sectionsFromBottom.find(
+        (item) => item.getBoundingClientRect().top <= activationLine,
+      );
+      setActive(section?.id ?? 'home');
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    }
+
+    scheduleUpdate();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, []);
 
   return (

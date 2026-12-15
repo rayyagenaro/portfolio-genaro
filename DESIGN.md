@@ -1,37 +1,37 @@
 # Portfolio Genaro Design System
 
 ## Direction
-Dark editorial technology portfolio. Asymmetric composition, precise data labels, restrained violet atmosphere, content-first hierarchy.
+Dark editorial technology portfolio. Upright grotesque headlines, graphite surfaces, and a vermilion accent for actions and navigation.
 
 ## Typography
-- Display and body: Geist
+- Display: Bricolage Grotesque, with upright styles and contrasting weights for the two lines of the hero name
+- Body: Geist
 - Data and labels: Geist Mono
-- Display: 40px mobile, up to 76px desktop, tight tracking
+- Display: 30–70px on mobile, up to 71px for the desktop hero
 - Body: 16-18px, 1.65 line-height, maximum 65 characters
 
 ## Color
-- Background: `#090312`
-- Surface: `#120A22`
-- Elevated surface: `#170F2B`
-- Foreground: `#F5F3FA`
-- Secondary text: `#C5BDD6`
-- Muted text: `#948BA8`
-- Accent: `#9B7AEE`
-- Border: `#302342`
+- Background: graphite `#151719`
+- Surface: `#1B1D1F`
+- Elevated surface: `#242627`
+- Foreground and contact panel: bone `#F1EBDD`
+- Secondary text: `#D4CABC`
+- Muted text: `#AAA194`
+- Accent: vermilion `#FF754D`, paired with graphite text on filled controls
+- Border: `#413E38`
 
 ## Layout
 - Maximum width: 1180px
 - Mobile gutter: 20px; desktop gutter: 32px
-- Hero: asymmetric 7/5 grid with profile copy and capability index
-- Hero proof strip: derived counts for experience, projects, and skill domains
+- Hero: compact, left-aligned introduction with UmrahYuk’s usability score and a text link to the case study.
 - Experience: vertical editorial records
-- Featured projects: alternating two-column case studies
-- Project visuals: distinct abstract system diagrams per featured case study
+- About follows the hero, then Experience and Projects. The interactive preview opens Projects, with UmrahYuk selected first. The four additional projects use a two-column summary grid on desktop and one column on mobile, with optional detail disclosures.
+- Project visuals use real mockups of the interfaces.
 - Supporting content: compact lists and asymmetric grids
-- About: three-frame portrait collage balancing academic and candid context
-- Hero: formal portrait as the central identity mark within the capability orbit
+- About: the thesis defense photo leads at full width with two smaller supporting portraits beneath it
 - Leadership: documentary photography paired directly with each verified event record
-- Projects: five equal-depth case studies followed by a dedicated GitHub archive callout
+- Projects: five case studies followed by a GitHub archive link
+- UmrahYuk has a standalone case study with a keyboard-accessible screenshot viewer and a link to the full-size image.
 - Skills: compact labeled chips use verified software brand marks only; conceptual capabilities remain typographic
 - Interface chrome: native controls and restrained text links replace generic component-library and icon-heavy patterns
 - Spacing: a shared 8px-based token scale controls primary gaps and padding
@@ -39,7 +39,7 @@ Dark editorial technology portfolio. Asymmetric composition, precise data labels
 
 ## Imagery
 - Real photographs only; keep natural color and visible event context
-- Portrait collage uses varied crops to feel personal; the formal portrait anchors the hero
+- The About photo hierarchy uses one large academic photo and two smaller candid crops.
 - Leadership photographs use descriptive alt text and preserve identifying event signage where possible
 - Use restrained borders and captions instead of decorative overlays
 
@@ -47,6 +47,7 @@ Dark editorial technology portfolio. Asymmetric composition, precise data labels
 - CSS transitions use `cubic-bezier(0.16, 1, 0.3, 1)`
 - Only transform and opacity animate
 - Motion disabled under `prefers-reduced-motion`
+- The preview plane tilts slightly with mouse movement and resets when the pointer leaves. Switching projects animates the selected mockup and keeps the layout stable. Touch users select projects with buttons.
 
 ## Project bans
 - No fabricated links, screenshots, metrics, or profile imagery
@@ -73,3 +74,6 @@ Dark editorial technology portfolio. Asymmetric composition, precise data labels
 2026-09-16 - Added software brand marks and consistent capability icons to the skills section.
 2026-09-16 - Removed unused Shadcn UI, Lucide decoration, glass blur, status badges, colored card borders, and normalized primary spacing.
 2026-09-16 - Removed decorative indexing across sections and records, merged roles with organizations, and added the PMO HMSI award.
+2026-12-15 - Shortened the hero, removed the orbit and counter strip, and moved UmrahYuk and the other projects directly below the introduction.
+2026-12-15 - Applied graphite, bone, and vermilion with Instrument Serif display type. Restored About before Experience and Projects, with a direct UmrahYuk preview in the hero.
+2026-12-15 - Replaced the italic display face with upright Bricolage Grotesque and added a three-project preview with pointer-controlled 3D depth.

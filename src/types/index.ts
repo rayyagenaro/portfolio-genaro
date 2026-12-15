@@ -41,7 +41,7 @@ export interface Project {
 
 export interface SkillGroup { id: string; groupName: string; skills: string[] }
 export interface Education { id: string; institution: string; degree: string; period: string; gpa?: string; relevantCoursework?: string[] }
-export interface Certification { id: string; name: string; issuer: string; summary: string; credentialUrl?: string }
+export interface Certification { id: string; name: string; issuer: string; summary: string; issued?: string; credentialUrl?: string }
 export interface LeadershipExperience {
   id: string;
   organization: string;

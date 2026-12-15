@@ -9,6 +9,7 @@ import { EducationSection } from '@/src/components/sections/EducationSection';
 import { CertificationsSection } from '@/src/components/sections/CertificationsSection';
 import { LeadershipSection } from '@/src/components/sections/LeadershipSection';
 import { ContactSection } from '@/src/components/sections/ContactSection';
+import { CaseStudyDialogs } from '@/src/components/project/CaseStudyDialogs';
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         <ContactSection />
       </main>
       <Footer />
+      <CaseStudyDialogs />
     </>
   );
 }

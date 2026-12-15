@@ -21,7 +21,7 @@ export function HeroSection() {
         </div>
         <div className="hero-project-note">
           <p><strong>{umrahProject.title}</strong> <span>SUS {umrahUsability.score} · {umrahUsability.participants} participants</span></p>
-          <a href={umrahCaseStudyPath} aria-label={`Read case study: ${umrahProject.title}`}>Read case study <span aria-hidden="true">→</span></a>
+          <a href={umrahCaseStudyPath} data-case-study={umrahProject.slug} aria-haspopup="dialog" aria-label={`Read case study: ${umrahProject.title}`}>Read case study <span aria-hidden="true">→</span></a>
         </div>
       </Container>
     </section>

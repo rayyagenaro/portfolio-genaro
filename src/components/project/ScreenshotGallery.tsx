@@ -6,13 +6,13 @@ export interface ProjectScreenshot {
   alt: string;
 }
 
-export function ScreenshotGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
+export function ScreenshotGallery({ screenshots, idPrefix = 'screenshot' }: { screenshots: ProjectScreenshot[]; idPrefix?: string }) {
   return (
     <>
       <ul className="case-screenshots">
         {screenshots.map((screenshot, index) => (
           <li key={screenshot.src}>
-            <button type="button" {...{ command: 'show-modal', commandfor: `screenshot-${index}` }} aria-haspopup="dialog" aria-label={`Enlarge screenshot: ${screenshot.label}`}>
+            <button type="button" {...{ command: 'show-modal', commandfor: `${idPrefix}-${index}` }} aria-haspopup="dialog" aria-label={`Enlarge screenshot: ${screenshot.label}`}>
               <img src={screenshot.src} alt="" loading="lazy" decoding="async" />
               <span>{screenshot.label}<span aria-hidden="true">↗</span></span>
             </button>
@@ -21,10 +21,10 @@ export function ScreenshotGallery({ screenshots }: { screenshots: ProjectScreens
         ))}
       </ul>
       {screenshots.map((screenshot, index) => (
-        <dialog key={screenshot.src} id={`screenshot-${index}`} className="case-lightbox" aria-labelledby={`screenshot-title-${index}`}>
+        <dialog key={screenshot.src} id={`${idPrefix}-${index}`} className="case-lightbox" aria-labelledby={`${idPrefix}-title-${index}`}>
           <div className="case-lightbox-body">
             <div className="case-lightbox-toolbar">
-              <h3 id={`screenshot-title-${index}`}>{screenshot.label}</h3>
+              <h3 id={`${idPrefix}-title-${index}`}>{screenshot.label}</h3>
               <form method="dialog"><button className="button secondary" type="submit">Close</button></form>
             </div>
             <img className="case-lightbox-image" src={screenshot.src} alt={screenshot.alt} loading="lazy" />

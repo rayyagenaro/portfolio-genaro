@@ -44,7 +44,7 @@ export function ProjectPreview({ projects }: { projects: PreviewProject[] }) {
           </span>
         </span>
       )}
-      <a className="project-preview-link" href={project.caseStudy ?? `#${project.slug}`} aria-label={`Read case study: ${project.title}`}>
+      <a className="project-preview-link" href={project.caseStudy ?? `#${project.slug}`} data-case-study={project.caseStudy ? project.slug : undefined} aria-haspopup={project.caseStudy ? 'dialog' : undefined} aria-label={`Read case study: ${project.title}`}>
         <span className="project-preview-caption" aria-live="polite" aria-atomic="true">
           <span className="meta">{project.category}</span>
           <strong>{project.title}</strong>

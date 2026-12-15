@@ -6,7 +6,7 @@ export function FeaturedProject({ project, lead = false }: { project: Project; l
   const Heading = lead ? 'h3' : 'h4';
   const links = (project.demo || project.github || project.caseStudy) && (
     <div className="project-links" aria-label={`${project.title} links`}>
-      {project.caseStudy && <a href={project.caseStudy} aria-label={`Read case study: ${project.title}`}>Read case study <span aria-hidden="true">→</span></a>}
+      {project.caseStudy && <a href={project.caseStudy} data-case-study={project.slug} aria-haspopup="dialog" aria-label={`Read case study: ${project.title}`}>Read case study <span aria-hidden="true">→</span></a>}
       {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">View live website <span aria-hidden="true">↗</span></a>}
       {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>}
     </div>

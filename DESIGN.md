@@ -78,3 +78,4 @@ Dark editorial technology portfolio. Upright grotesque headlines, graphite surfa
 2026-12-15 - Applied graphite, bone, and vermilion with Instrument Serif display type. Restored About before Experience and Projects, with a direct UmrahYuk preview in the hero.
 2026-12-15 - Replaced the italic display face with upright Bricolage Grotesque and added a three-project preview with pointer-controlled 3D depth.
 2026-12-15 - Integrated the Tevy CC0 laptop into the UmrahYuk preview. The model maps the original preference-form screenshot to its screen with an emissive material. Added individual case studies and reflections for all five projects.
+2026-12-15 - Opened case studies from the homepage in native dialogs with a sticky close button. Shareable routes use the same content.

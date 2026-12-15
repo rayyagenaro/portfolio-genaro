@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Interactive 3D laptop</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: radial-gradient(ellipse at 50% 64%, #34302d, #191b1d 72%); color: #f1ebdd; font: .875rem system-ui, sans-serif; }
+      model-viewer { width: 100%; height: 100%; --poster-color: transparent; --progress-bar-color: #ff754d; }
+      p { margin: 0; padding: .4rem .75rem .8rem; text-align: center; }
+      a { color: #ffad96; }
+      a:focus-visible, model-viewer:focus-visible { outline: 2px solid #ff754d; outline-offset: -2px; }
+    </style>
+    <script>
+      self.ModelViewerElement = {
+        meshoptDecoderLocation: 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.24.0/meshopt_decoder.js',
+      };
+    </script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <model-viewer src="/portfolio-laptop.glb" alt="A low-poly laptop with an open screen" camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none" camera-orbit="32deg 68deg 105%" shadow-intensity=".85"></model-viewer>
+    <p><span id="viewer-status" role="status">Drag to rotate or use the arrow keys.</span> <a href="/portfolio-laptop.glb" download>Download GLB</a></p>
+    <script>
+      const showFallback = () => {
+        document.getElementById('viewer-status').textContent = 'The 3D preview is unavailable in this browser.';
+      };
+      document.querySelector('model-viewer').addEventListener('error', showFallback);
+      document.querySelector('script[type="module"]').addEventListener('error', showFallback);
+    </script>
+  </body>
+</html>

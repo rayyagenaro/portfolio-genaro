@@ -1,3 +1,4 @@
+/* oxlint-disable next/no-img-element -- The formal portrait is an existing optimized WebP. */
 import { Container } from '../layout/Container';
 import { profile } from '@/src/data/profile';
 import { umrahCaseStudyPath, umrahProject, umrahUsability } from '@/src/data/projects';
@@ -8,6 +9,7 @@ export function HeroSection() {
       <Container>
         <div className="hero-copy">
           <h1><span>Athaalla Rayya</span> Genaro Iswandoko</h1>
+          <img className="hero-portrait" src="/photos/profile4formal.webp" alt="Formal portrait of Rayya Genaro" width="176" height="176" />
           <p className="role">{profile.positioningTagline}</p>
           <p className="hero-intro">{profile.shortIntro}</p>
           <div className="hero-actions">

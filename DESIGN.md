@@ -23,7 +23,7 @@ Dark editorial technology portfolio. Upright grotesque headlines, graphite surfa
 ## Layout
 - Maximum width: 1180px
 - Mobile gutter: 20px; desktop gutter: 32px
-- Hero: compact, left-aligned introduction with UmrahYuk’s usability score and a text link to the case study.
+- Hero: compact, left-aligned introduction with a standalone formal portrait, UmrahYuk’s usability score, and a text link to the case study.
 - Experience: vertical editorial records
 - About follows the hero, then Experience and Projects. The interactive preview opens Projects, with UmrahYuk selected first. The four additional projects use a two-column summary grid on desktop and one column on mobile, with optional detail disclosures.
 - Project visuals use real mockups of the interfaces.

@@ -30,6 +30,11 @@ export function ProjectsSection() {
         <div className="featured-list">
           {otherProjects.map((project) => <FeaturedProject key={project.id} project={project} />)}
         </div>
+        <details className="model-disclosure">
+          <summary>Explore an interactive 3D laptop</summary>
+          <iframe src="/portfolio-laptop.html" title="Interactive low-poly laptop" loading="lazy" />
+          <a href="https://tevy.dev/models/laptop" target="_blank" rel="noreferrer">Laptop model by Tevy · CC0 ↗</a>
+        </details>
         <aside className="many-projects" aria-label="More projects on GitHub">
           <div>
             <h3>Project archive</h3>

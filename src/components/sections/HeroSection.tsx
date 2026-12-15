@@ -10,7 +10,7 @@ export function HeroSection() {
         <div className="hero-copy">
           <h1><span>Athaalla Rayya</span> Genaro Iswandoko</h1>
           <div className="hero-portrait">
-            <img src="/photos/profile3.webp" alt="Rayya Genaro smiling in a burgundy jacket" width="1000" height="1778" fetchPriority="high" />
+            <img src="/photos/profile4formal.webp" alt="Formal portrait of Rayya Genaro" width="800" height="800" fetchPriority="high" />
           </div>
           <p className="role">{profile.positioningTagline}</p>
           <p className="hero-intro">{profile.shortIntro}</p>

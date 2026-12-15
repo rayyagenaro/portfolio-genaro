@@ -1,7 +1,7 @@
-/* oxlint-disable next/no-img-element -- Vinext's next/image runtime currently breaks client hydration. */
 import { Container } from '../layout/Container';
 import { SectionHeading } from '../ui/SectionHeading';
 import { profile } from '@/src/data/profile';
+import { AboutPhotoCarousel } from './AboutPhotoCarousel';
 
 export function AboutSection() {
   return (
@@ -9,16 +9,7 @@ export function AboutSection() {
       <Container>
         <SectionHeading title="About me" />
         <div className="about-grid">
-          <div className="about-portraits">
-            <figure className="about-portrait-primary">
-              <img src="/photos/profile1.webp" alt="Genaro after his undergraduate thesis defense at ITS" loading="lazy" decoding="async" />
-              <figcaption>After my undergraduate thesis defense at ITS.</figcaption>
-            </figure>
-            <div className="about-portrait-secondary">
-              <img className="about-portrait-formal" src="/photos/profile4formal.webp" alt="Formal portrait of Rayya Genaro" loading="lazy" decoding="async" />
-              <img src="/photos/profile2.webp" alt="Genaro at the beach at sunset" loading="lazy" decoding="async" />
-            </div>
-          </div>
+          <AboutPhotoCarousel />
           <div className="about-copy">
             <p className="about-lead">I build web applications and data tools for teams that manage training, operations, and reporting.</p>
             <p>{profile.about}</p>
